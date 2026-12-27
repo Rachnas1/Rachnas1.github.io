@@ -82,7 +82,7 @@ export const featured: Project[] = [
     id: "sentiment",
     name: "Cross-domain sentiment analysis",
     context: "Natural language processing, graduate course project, December 2026",
-    headline: "A 99.5% score, and why I don’t take it at face value",
+    headline: "A 0.995 F1 score, and why I don’t take it at face value",
     summary:
       "I compared two ways to classify text as positive or negative: fine-tuning DistilBERT, and giving Qwen2.5-1.5B four labeled examples in the prompt. Both were tested on the same 200 movie reviews and 200 tweets.",
     result: [
