@@ -35,50 +35,6 @@ export type Project = {
 
 export const featured: Project[] = [
   {
-    id: "infrared",
-    name: "Visible-to-infrared image translation",
-    context: "Computer vision research, VCU College of Engineering, September to December 2026",
-    headline: "The simpler model won: removing the GAN’s discriminator cut error by 5%",
-    summary:
-      "Can a model look at an ordinary street photo and predict what an infrared camera would see? I trained Pix2Pix on RoadScene, a public set of matched photo and infrared pairs, then ran controlled experiments to find out why it struggled.",
-    result: [
-      "A U-Net trained only on pixel error reached a mean absolute error of 0.1436, against 0.1514 for a baseline that always predicts the average infrared image.",
-      "That model beat the baseline on 33 of 40 test images. The full Pix2Pix model, at its best checkpoint, only tied it.",
-      "Training error kept falling while validation error rose, which is consistent with overfitting on 141 training pairs.",
-    ],
-    method: [
-      "Matched and checked 221 image pairs, then split them 141 / 40 / 40 in blocks of neighboring frames to limit leakage.",
-      "Built a U-Net generator (54.4M parameters) and a 70×70 PatchGAN discriminator in PyTorch, trained on a Colab T4 GPU.",
-      "Changed one thing per experiment, chose checkpoints on validation error, and scored every model on the same test set with MAE, PSNR and SSIM.",
-    ],
-    limits: [
-      "No model beat the average-image baseline on structural similarity (0.404 against 0.407).",
-      "Each model was trained with one random seed and tested on 40 images, so small gaps are not proof.",
-      "14 of the 40 test images closely resemble a training image, so the test set is not fully independent.",
-      "The output is a predicted picture, not a temperature reading.",
-    ],
-    tools: ["Python", "PyTorch", "Pix2Pix", "U-Net", "PatchGAN", "Google Colab"],
-    visual: {
-      kind: "difference",
-      title: "Test error compared with the average-image baseline",
-      note: "Mean absolute error on 40 test images. Lower is better.",
-      bars: [
-        { label: "Pix2Pix, final epoch", value: 1.8, text: "1.8% worse" },
-        { label: "Pix2Pix, best epoch", value: 0, text: "Same" },
-        { label: "Pix2Pix, smaller U-Net", value: 2.0, text: "2.0% worse" },
-        { label: "U-Net, no discriminator", value: -5.2, text: "5.2% better" },
-      ],
-    },
-    image: {
-      src: "./pix2pix-output.webp",
-      alt: "Blurry grayscale image with a faint road and a regular grid texture",
-      caption: "Output from an early Pix2Pix run. The photo showed two people crossing the road, and neither is recognizable here.",
-      width: 553,
-      height: 422,
-    },
-    links: [{ label: "RoadScene dataset", href: "https://github.com/hanna-xu/RoadScene" }],
-  },
-  {
     id: "sentiment",
     name: "Cross-domain sentiment analysis",
     context: "Natural language processing, graduate course project, December 2026",
@@ -114,7 +70,7 @@ export const featured: Project[] = [
   {
     id: "employees",
     name: "Employee management application",
-    context: "Freelance front-end development, July to October 2024",
+    context: "Freelance front-end development",
     headline: "A responsive React app for managing employee records",
     summary:
       "I built a single-page application in React 18, with shared state in Redux Toolkit, routed pages and data loaded from REST APIs.",
@@ -210,17 +166,16 @@ export const experience = [
   {
     role: "Image Processing Engineer (student worker)",
     place: "Virginia Commonwealth University, College of Engineering",
-    dates: "Sep 2026 to Dec 2026",
+    dates: "Aug 2026 to Dec 2026",
     points: [
-      "Researched visible-to-infrared image translation with Professor Nibir Dhar, from literature review through controlled experiments.",
-      "Built and evaluated Pix2Pix and U-Net models in PyTorch on 221 matched image pairs.",
-      "Prepared presentations on visible and infrared datasets, convolutional networks and GANs.",
+      "Built and evaluated image processing models in Python and PyTorch.",
+      "Ran controlled experiments and documented the results and limitations.",
     ],
   },
   {
     role: "Junior Data Scientist",
     place: "Bixcube Pvt. Ltd.",
-    dates: "Oct 2024 to Oct 2025",
+    dates: "Oct 2024 to Sep 2025",
     points: [
       "Built web tools for internal data visualization and performance tracking with JavaScript, Recharts and REST APIs.",
       "Collected and prepared user interaction data for product decisions.",
@@ -230,7 +185,7 @@ export const experience = [
   {
     role: "Front-end Developer, freelance",
     place: "Employee management application",
-    dates: "Jul 2024 to Oct 2024",
+    dates: "Jan 2023 to Sep 2024",
     points: ["Built a single-page React application with Redux Toolkit, Material UI, React Router and API integration."],
   },
 ];
@@ -252,7 +207,7 @@ export const education = [
 
 export const skills: { area: string; items: string[]; where: string }[] = [
   { area: "Programming", items: ["Python", "JavaScript", "SQL"], where: "Research, Bixcube and coursework" },
-  { area: "AI and machine learning", items: ["PyTorch", "scikit-learn", "Deep learning", "CNNs", "GANs", "Model evaluation"], where: "Infrared research, Digit audit" },
+  { area: "AI and machine learning", items: ["PyTorch", "scikit-learn", "Deep learning", "CNNs", "Model evaluation"], where: "VCU image processing, Digit audit" },
   { area: "NLP", items: ["Transformers", "BERT models", "LLM prompting", "Few-shot learning", "Sentiment analysis"], where: "Sentiment analysis project" },
   { area: "Data science", items: ["Pandas", "NumPy", "Data visualization", "Statistical analysis"], where: "Bixcube, research and data science minor" },
   { area: "Web development", items: ["React", "Redux Toolkit", "Material UI", "HTML", "CSS", "REST APIs"], where: "Employee management app, Bixcube" },

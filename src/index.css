@@ -45,15 +45,6 @@
 }
 @utility btn-main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
-.lens { --x: 52%; }
-.lens .infrared { clip-path: inset(0 0 0 var(--x)); }
-.lens .edge { left: var(--x); }
-.lens input { appearance: none; background: none; cursor: ew-resize; touch-action: pan-y; }
-.lens input::-webkit-slider-thumb { appearance: none; width: 3.5rem; height: 100%; background: transparent; }
-.lens input::-webkit-slider-runnable-track { height: 100%; }
-.lens input::-moz-range-thumb { width: 3.5rem; height: 100%; background: transparent; border: 0; }
-.lens input:focus-visible { outline-offset: -5px; outline-color: #fff; }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

@@ -42,5 +42,4 @@ npm run dev
 ## Credits
 
 - Typeface: Schibsted Grotesk, SIL Open Font License 1.1.
-- The street illustration and icons are original drawings made for this site.
-- The infrared figure is output from my own model, trained on [RoadScene](https://github.com/hanna-xu/RoadScene) (Xu et al., AAAI 2020). That repository has no license file, so its photos are not copied here.
+- The site icons are original drawings made for this site.

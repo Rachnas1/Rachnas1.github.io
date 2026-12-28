@@ -1,7 +1,6 @@
 import { useState } from "react";
 import Header from "./components/Header";
 import ProjectCard from "./components/ProjectCard";
-import ThermalScene from "./components/ThermalScene";
 import { about, education, experience, featured, leadership, learning, profile, skills, smaller } from "./content";
 
 export default function App() {
@@ -11,8 +10,8 @@ export default function App() {
       <a href="#projects" className="absolute left-3 z-30 -translate-y-24 rounded bg-accent px-4 py-2 text-on-accent focus:translate-y-3">Skip to projects</a>
       <Header />
       <main id="top">
-        <div className="grid lg:min-h-[min(calc(100svh-4rem),56rem)] lg:grid-cols-2">
-          <div className="flex flex-col justify-center px-[clamp(1.25rem,4vw,2.5rem)] py-12 lg:ml-auto lg:w-full lg:max-w-[37rem] lg:pr-14">
+        <div className="wrap py-12 md:py-20">
+          <div className="max-w-[42rem]">
             {__PORTRAIT__ && <img src={`./${__PORTRAIT__}`} alt="Rachana Sannidhi" width="144" height="144" className="mb-7 size-36 rounded-lg object-cover" />}
             <h1 className="text-[clamp(2.7rem,6vw,4.4rem)] leading-none">{profile.name}</h1>
             <p className="mt-6 text-xl leading-normal">{profile.intro}</p>
@@ -23,12 +22,6 @@ export default function App() {
               <a className="btn" href={profile.github}>GitHub</a>
               <a className="btn" href={profile.linkedin}>LinkedIn</a>
             </div>
-          </div>
-          <div className="flex min-h-[30rem] flex-col">
-            <div className="relative flex-1"><ThermalScene /></div>
-            <p className="bg-[#1c1440] px-5 py-4 text-[0.95rem] text-white">
-              Illustration: drag to see the street in infrared. My research tests whether a model can predict that view from an ordinary photo.
-            </p>
           </div>
         </div>
 
