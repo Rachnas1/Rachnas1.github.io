@@ -105,6 +105,30 @@ export type SmallProject = { name: string; domain: string; text: string; tools: 
 // Set it to true after you have run the project yourself and pushed it to GitHub at the address in href.
 export const smaller: SmallProject[] = [
   {
+    name: "Electricity demand forecast",
+    domain: "Data science",
+    text: "Predicts hourly demand in Victoria, Australia, 24 hours ahead. On all of 2014, the average error was 36% lower than repeating the same hour from last week.",
+    tools: ["Python", "pandas", "scikit-learn", "Streamlit"],
+    href: "https://github.com/Rachnas1/demand-forecast",
+    published: true,
+  },
+  {
+    name: "PDF Q&A",
+    domain: "NLP and information retrieval",
+    text: "Answers questions about a PDF and shows the page behind each answer. Runs on open models, with no paid API.",
+    tools: ["Python", "RAG", "FAISS", "Sentence Transformers"],
+    href: "https://github.com/Rachnas1/pdf-qa",
+    published: true,
+  },
+  {
+    name: "Employee manager",
+    domain: "Web development",
+    text: "A React and TypeScript demo for managing employees and departments, with search, filters, charts and tests. All the people in it are made up.",
+    tools: ["React", "TypeScript", "Redux Toolkit", "Material UI"],
+    href: "https://github.com/Rachnas1/employee-manager",
+    published: true,
+  },
+  {
     name: "Digit audit",
     domain: "Machine learning",
     text: "Tests how image noise affects a handwritten digit classifier. Accuracy fell from 96.2% on clean images to 80.0% at the strongest noise level.",
